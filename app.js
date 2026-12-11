@@ -6,11 +6,11 @@
     { id: "pro", name: "صدى برو SADA Pro", price: 1299, cat: "headphones", img: "graphite", desc: "إلغاء ضوضاء 45dB وبطارية 40 ساعة", stock: 12 },
     { id: "sada", name: "صدى SADA", price: 899, cat: "headphones", img: "midnight", desc: "صوت متوازن وإلغاء ضوضاء ذكي", stock: 8 },
     { id: "lite", name: "صدى لايت SADA Lite", price: 549, cat: "headphones", img: "bone", desc: "خفيفة للاستخدام اليومي", stock: 3 },
-    { id: "case", name: "حقيبة سفر", price: 149, cat: "acc", icon: "🧳", desc: "حماية صلبة للتنقل", stock: 20 },
-    { id: "cushions", name: "وسائد بديلة", price: 99, cat: "acc", icon: "🎧", desc: "رغوة ذاكرة مريحة", stock: 5 },
-    { id: "cable", name: "كابل USB-C مضفر", price: 59, cat: "acc", icon: "🔌", desc: "شحن سريع 1.5 متر", stock: 2 },
-    { id: "stand", name: "قاعدة شحن لاسلكي", price: 179, cat: "acc", icon: "🔋", desc: "شحن مغناطيسي سريع", stock: 0 },
-    { id: "covers", name: "أغطية ألوان", price: 79, cat: "acc", icon: "🎨", desc: "ثلاثة ألوان قابلة للتبديل", stock: 6 }
+    { id: "case", name: "حقيبة سفر", price: 149, cat: "acc", img: "accCase", icon: "🧳", desc: "حماية صلبة للتنقل", stock: 20 },
+    { id: "cushions", name: "وسائد بديلة", price: 99, cat: "acc", img: "accCushions", icon: "🎧", desc: "رغوة ذاكرة مريحة", stock: 5 },
+    { id: "cable", name: "كابل USB-C مضفر", price: 59, cat: "acc", img: "g4", icon: "🔌", desc: "شحن سريع 1.5 متر", stock: 2 },
+    { id: "stand", name: "قاعدة شحن لاسلكي", price: 179, cat: "acc", img: "accStand", icon: "🔋", desc: "شحن مغناطيسي سريع", stock: 0 },
+    { id: "covers", name: "أغطية ألوان", price: 79, cat: "acc", img: "accCovers", icon: "🎨", desc: "ثلاثة ألوان قابلة للتبديل", stock: 6 }
   ];
   var COLORS = { graphite: "جرافيت", bone: "عاجي", midnight: "ليلي" };
   var STATUS = ["تم الاستلام", "قيد التجهيز", "تم الشحن", "تم التوصيل", "ملغي"];
