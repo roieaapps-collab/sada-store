@@ -177,14 +177,17 @@ form input,form select,form textarea{width:100%}
 .payopt label{flex:1;min-width:200px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;display:flex;gap:10px;align-items:center}
 .payopt input{width:auto}
 .demo-tag{background:rgba(255,180,60,.15);color:#ffcf7a;border:1px solid rgba(255,180,60,.4);border-radius:8px;padding:1px 10px;font-size:13px;font-weight:600}
-.timeline{display:flex;margin:34px 0}
+/* v4: ONE track line spanning first-dot center to last-dot center (4 equal
+   stages -> 12.5% insets), progress fill from inline-start. Replaces the
+   per-stage ::after connectors, whose physical left/right geometry broke
+   under RTL (v2 overflow) and depended on first-child suppression. */
+.timeline{display:flex;margin:34px 0;position:relative}
+.tl-track{position:absolute;top:17px;height:2px;background:var(--line);inset-inline-start:12.5%;inset-inline-end:12.5%}
+.tl-fill{position:absolute;top:0;height:100%;background:var(--red);inset-inline-start:0}
 .timeline .st{flex:1;text-align:center;position:relative;padding-top:26px;color:var(--mut);font-size:14px}
-.timeline .st::before{content:"";position:absolute;top:8px;right:50%;transform:translateX(50%);width:16px;height:16px;border-radius:50%;background:var(--card2);border:2px solid var(--line);z-index:2}
-.timeline .st::after{content:"";position:absolute;top:15px;right:50%;width:100%;height:2px;background:var(--line)}
-.timeline .st:first-child::after{display:none}
+.timeline .st::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:var(--card2);border:2px solid var(--line);z-index:2}
 .timeline .st.done{color:#fff}
 .timeline .st.done::before{background:var(--red);border-color:var(--red)}
-.timeline .st.done::after{background:var(--red)}
 .faq{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--card);overflow:hidden}
 .faq button{width:100%;text-align:start;background:none;border:0;color:#fff;padding:18px 20px;font-size:17px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
 .faq .fa{display:none;padding:0 20px 18px;color:var(--mut)}
@@ -457,3 +460,11 @@ html:not(.js) .wr .w{opacity:1;transform:none}
   .hv-macro,.hero-streaks,.hv-rim,.mtrack,.scroll-hint::after{animation:none!important}
   .wr .w{opacity:1;transform:none;transition:none}
 }
+
+/* ===== v5 performance: skeleton placeholders (no layout shift while lazy images load) ===== */
+@keyframes sada-shimmer{from{background-position:180% 0}to{background-position:-80% 0}}
+.pcard img,#qv-body img,.cart-row img,.split img.ph{
+  background:linear-gradient(100deg,#101018 40%,#1d1d2e 50%,#101018 60%);
+  background-size:220% 100%;animation:sada-shimmer 1.6s linear infinite}
+.split img.ph{width:100%;aspect-ratio:3/2;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.pcard img,#qv-body img,.cart-row img,.split img.ph{animation:none}}

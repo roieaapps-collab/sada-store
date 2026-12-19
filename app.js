@@ -1,5 +1,16 @@
 /* SADA static store — plain JS, each feature isolated in try/catch so one failure never kills buttons.
-   Programmed system: live inventory, persistent cart/orders, admin dashboard, status history. */
+   Programmed system: live inventory, persistent cart/orders, admin dashboard, status history.
+   v5: images are real responsive WebP files (img/*-WIDTH.v5.webp); SADA_IMG/SADA_SRCSET
+   maps are injected by build.py from imgmap.py. Below-fold images load lazily. */
+window.SADA_IMG={"hero": "img/hero-960.v5.webp", "graphite": "img/graphite-960.v5.webp", "bone": "img/bone-960.v5.webp", "midnight": "img/midnight-960.v5.webp", "g1": "img/g1-960.v5.webp", "g2": "img/g2-960.v5.webp", "g3": "img/g3-960.v5.webp", "g4": "img/g4-960.v5.webp", "living": "img/living-960.v5.webp", "lifestyle": "img/lifestyle-960.v5.webp", "mqTouch": "img/mqTouch-960.v5.webp", "accCase": "img/accCase-960.v5.webp", "accCushions": "img/accCushions-960.v5.webp", "accStand": "img/accStand-960.v5.webp", "accCovers": "img/accCovers-960.v5.webp", "comfort": "img/bone-960.v5.webp", "horizon": "img/graphite-960.v5.webp"};
+window.SADA_SRCSET={"hero": "img/hero-480.v5.webp 480w, img/hero-720.v5.webp 720w, img/hero-960.v5.webp 960w, img/hero-1920.v5.webp 1920w", "graphite": "img/graphite-480.v5.webp 480w, img/graphite-720.v5.webp 720w, img/graphite-960.v5.webp 960w, img/graphite-1440.v5.webp 1440w, img/graphite-1920.v5.webp 1920w", "bone": "img/bone-480.v5.webp 480w, img/bone-720.v5.webp 720w, img/bone-960.v5.webp 960w, img/bone-1440.v5.webp 1440w, img/bone-1920.v5.webp 1920w", "midnight": "img/midnight-480.v5.webp 480w, img/midnight-720.v5.webp 720w, img/midnight-960.v5.webp 960w, img/midnight-1440.v5.webp 1440w, img/midnight-1920.v5.webp 1920w", "g1": "img/g1-480.v5.webp 480w, img/g1-720.v5.webp 720w, img/g1-960.v5.webp 960w, img/g1-1440.v5.webp 1440w, img/g1-1920.v5.webp 1920w", "g2": "img/g2-480.v5.webp 480w, img/g2-720.v5.webp 720w, img/g2-960.v5.webp 960w, img/g2-1440.v5.webp 1440w, img/g2-1920.v5.webp 1920w", "g3": "img/g3-480.v5.webp 480w, img/g3-720.v5.webp 720w, img/g3-960.v5.webp 960w, img/g3-1440.v5.webp 1440w, img/g3-1920.v5.webp 1920w", "g4": "img/g4-480.v5.webp 480w, img/g4-720.v5.webp 720w, img/g4-960.v5.webp 960w, img/g4-1440.v5.webp 1440w, img/g4-1920.v5.webp 1920w", "living": "img/living-480.v5.webp 480w, img/living-720.v5.webp 720w, img/living-960.v5.webp 960w, img/living-1440.v5.webp 1440w, img/living-1920.v5.webp 1920w", "lifestyle": "img/lifestyle-480.v5.webp 480w, img/lifestyle-720.v5.webp 720w, img/lifestyle-960.v5.webp 960w, img/lifestyle-1440.v5.webp 1440w, img/lifestyle-1920.v5.webp 1920w", "mqTouch": "img/mqTouch-480.v5.webp 480w, img/mqTouch-720.v5.webp 720w, img/mqTouch-960.v5.webp 960w, img/mqTouch-1440.v5.webp 1440w, img/mqTouch-1920.v5.webp 1920w", "accCase": "img/accCase-480.v5.webp 480w, img/accCase-720.v5.webp 720w, img/accCase-960.v5.webp 960w, img/accCase-1440.v5.webp 1440w, img/accCase-1920.v5.webp 1920w", "accCushions": "img/accCushions-480.v5.webp 480w, img/accCushions-720.v5.webp 720w, img/accCushions-960.v5.webp 960w, img/accCushions-1440.v5.webp 1440w, img/accCushions-1920.v5.webp 1920w", "accStand": "img/accStand-480.v5.webp 480w, img/accStand-720.v5.webp 720w, img/accStand-960.v5.webp 960w, img/accStand-1440.v5.webp 1440w, img/accStand-1920.v5.webp 1920w", "accCovers": "img/accCovers-480.v5.webp 480w, img/accCovers-720.v5.webp 720w, img/accCovers-960.v5.webp 960w, img/accCovers-1440.v5.webp 1440w, img/accCovers-1920.v5.webp 1920w", "comfort": "img/bone-480.v5.webp 480w, img/bone-720.v5.webp 720w, img/bone-960.v5.webp 960w, img/bone-1440.v5.webp 1440w, img/bone-1920.v5.webp 1920w", "horizon": "img/graphite-480.v5.webp 480w, img/graphite-720.v5.webp 720w, img/graphite-960.v5.webp 960w, img/graphite-1440.v5.webp 1440w, img/graphite-1920.v5.webp 1920w"};
+
+window.SADA_IMG = window.SADA_IMG || {};
+window.SADA_SRCSET = window.SADA_SRCSET || {};
+function sadaImgTag(key, alt, sizes) {
+  return '<img src="' + window.SADA_IMG[key] + '" srcset="' + window.SADA_SRCSET[key] +
+    '" sizes="' + sizes + '" alt="' + alt + '" loading="lazy" decoding="async" fetchpriority="low">';
+}
 (function () {
   "use strict";
   var PRODUCTS = [
@@ -223,7 +234,7 @@
       }
       function setColor(c) {
         if (!COLORS[c]) return; cur = c;
-        pImg.src = window.SADA_IMG[c];
+        pImg.src = window.SADA_IMG[c]; if (window.SADA_SRCSET[c]) pImg.srcset = window.SADA_SRCSET[c];
         $("#p-color-name").textContent = COLORS[c];
         $$(".sw").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-color") === c); });
         var ab = $("#p-add"); if (ab) ab.setAttribute("data-color", c);
@@ -245,8 +256,9 @@
     var grid = $("#store-grid");
     if (grid) {
       var state = { q: "", cat: "all", sort: "new" };
-      function mediaHTML(p) {
-        return p.img ? '<img src="' + window.SADA_IMG[p.img] + '" alt="' + esc(p.name) + '">' : '<div class="pimg-ic">' + p.icon + "</div>";
+      function mediaHTML(p, sizes) {
+        return p.img ? sadaImgTag(p.img, esc(p.name), sizes || "(max-width:560px) 92vw, (max-width:900px) 46vw, 31vw")
+                     : '<div class="pimg-ic">' + p.icon + "</div>";
       }
       function cardHTML(p) {
         var st = stockOf(p.id);
@@ -275,7 +287,12 @@
         var n = cat === "all" ? PRODUCTS.length : PRODUCTS.filter(function (p) { return p.cat === cat; }).length;
         var sp = b.querySelector(".cnt"); if (sp) sp.textContent = "(" + n + ")";
       });
-      $("#store-search").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
+      var searchT = null;
+      $("#store-search").addEventListener("input", function (e) {
+        var v = e.target.value.trim();
+        clearTimeout(searchT);
+        searchT = setTimeout(function () { state.q = v; render(); }, 300);
+      });
       $$(".fbtn").forEach(function (b) {
         b.addEventListener("click", function () {
           $$(".fbtn").forEach(function (x) { x.classList.remove("on"); });
@@ -291,7 +308,7 @@
       function openQV(id) {
         var p = prod(id); if (!p || !modal) return;
         var st = stockOf(id);
-        $("#qv-body").innerHTML = mediaHTML(p) + '<div class="qv-txt"><h3>' + esc(p.name) + '</h3><p class="mut">' + esc(p.desc) + "</p>" +
+        $("#qv-body").innerHTML = mediaHTML(p, "(max-width:900px) 90vw, 560px") + '<div class="qv-txt"><h3>' + esc(p.name) + '</h3><p class="mut">' + esc(p.desc) + "</p>" +
           stockLabel(id) + '<div class="pr">' + fmt(p.price) + ' <small>شامل الضريبة</small></div>' +
           '<div class="acts" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">' +
           (st <= 0 ? '<button class="btn sm" disabled>نفدت الكمية</button>' : '<button class="btn sm" data-add="' + id + '">أضف للسلة</button>') +
@@ -324,7 +341,7 @@
         $("#cart-sum").style.display = "";
         cartBox.innerHTML = c.map(function (i, ix) {
           var p = prod(i.id); if (!p) return "";
-          var media = p.img ? '<img src="' + window.SADA_IMG[p.img] + '" alt="">' : '<div class="pimg-ic">' + p.icon + "</div>";
+          var media = p.img ? sadaImgTag(p.img, "", "90px") : '<div class="pimg-ic">' + p.icon + "</div>";
           var col = i.color ? ' <span class="mut">(' + COLORS[i.color] + ")</span>" : "";
           var st = stockOf(i.id);
           var maxed = i.qty >= st ? '<div class="stock stock-low">وصلت لحد المخزون (' + st + ')</div>' : "";
@@ -503,7 +520,8 @@
           var tl = STATUS.slice(0, 4).map(function (s, i) {
             return '<div class="st' + (i <= o.status ? " done" : "") + '">' + s + (times[i] ? '<span class="st-time">' + fmtDate(times[i]) + "</span>" : "") + "</div>";
           }).join("");
-          body = '<div class="timeline">' + tl + "</div>";
+          var pct = Math.round(o.status / 3 * 10000) / 100;
+          body = '<div class="timeline"><div class="tl-track"><div class="tl-fill" style="width:' + pct + '%"></div></div>' + tl + "</div>";
         }
         var lines = o.items.map(function (i) { var p = prod(i.id); return p ? '<div class="row"><span>' + esc(p.name) + " × " + i.qty + "</span><span>" + fmt(p.price * i.qty) + "</span></div>" : ""; }).join("");
         box.innerHTML = '<div class="sumbox"><h3>طلب ' + esc(o.num) + "</h3>" + body + lines +
@@ -631,11 +649,16 @@
   try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  /* --- Fill deferred images from imgs.js (marquee etc.) --- */
+  /* --- Fill deferred images (data-img) from the image map --- */
   try {
     if (window.SADA_IMG) $$("img[data-img]").forEach(function (im) {
       var k = im.getAttribute("data-img");
-      if (window.SADA_IMG[k]) im.src = window.SADA_IMG[k];
+      if (window.SADA_IMG[k]) {
+        im.src = window.SADA_IMG[k];
+        if (window.SADA_SRCSET[k]) im.srcset = window.SADA_SRCSET[k];
+        if (!im.getAttribute("sizes")) im.sizes = "100vw";
+        im.loading = "lazy"; im.decoding = "async";
+      }
     });
   } catch (e) {}
 
@@ -774,7 +797,11 @@
           gImg.style.opacity = "0.25";
           var key = gItems[n].getAttribute("data-imgkey");
           var src = (window.SADA_IMG && window.SADA_IMG[key]) || gItems[n].getAttribute("data-img");
-          setTimeout(function () { gImg.src = src; gImg.style.opacity = "1"; }, 120);
+          setTimeout(function () {
+            gImg.src = src;
+            if (window.SADA_SRCSET && window.SADA_SRCSET[key]) gImg.srcset = window.SADA_SRCSET[key];
+            gImg.style.opacity = "1";
+          }, 120);
           if (gCap) gCap.textContent = gItems[n].getAttribute("data-cap");
         }
         var bar2 = gItems[n].querySelector(".bar");
